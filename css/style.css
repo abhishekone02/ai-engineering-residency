@@ -66,15 +66,9 @@ select:focus-visible {
    3. FORM ELEMENTS
 ===================================== */
 
-input,
-select,
+/* Consistent button typography */
 button {
     font: inherit;
-}
-
-input,
-select {
-    max-width: 100%;
 }
 
 
