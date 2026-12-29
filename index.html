@@ -14,18 +14,57 @@
 </head>
 <body class="bg-slate-950 text-white">
 
-    <header class="border-b border-white/10">
+    
+    <header class="border-b border-white/10 relative">
         <nav class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+            <!-- Brand -->
             <a href="#" class="text-2xl font-bold text-indigo-400">
                 InterviewPrep.
             </a>
 
-            <a href="#how-it-works"
-               class="bg-indigo-600 hover:bg-indigo-500 px-5 py-2 rounded-lg">
-                Explore the concept
-            </a>
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#how-it-works"
+                class="text-slate-300 hover:text-white transition">
+                    How it works
+                </a>
+
+                <a href="#how-it-works"
+                class="bg-indigo-600 hover:bg-indigo-500 px-5 py-2 rounded-lg transition">
+                    Explore the concept
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button
+                id="menu-toggle"
+                class="md:hidden text-white text-2xl p-2"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu">
+                ☰
+            </button>
+
         </nav>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu"
+            class="hidden md:hidden px-6 pb-5 bg-slate-950">
+
+            <a href="#how-it-works"
+            class="block py-3 text-slate-300 hover:text-white">
+                How it works
+            </a>
+
+            <a href="#how-it-works"
+            class="block py-3 text-indigo-400 font-semibold">
+                Explore the concept →
+            </a>
+
+        </div>
     </header>
+
 
     <main>
         <section class="max-w-7xl mx-auto px-6 py-24 text-center">
