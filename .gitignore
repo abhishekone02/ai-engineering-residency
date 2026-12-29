@@ -1,5 +1,24 @@
+# OS files
 .DS_Store
 Thumbs.db
+
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+
+# Node.js
 node_modules/
 dist/

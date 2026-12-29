@@ -1,51 +1,63 @@
+
 # InterviewPrep – Interview Practice Landing Page
+
+A responsive interview preparation landing page with an interactive registration form, Flask REST API, and PostgreSQL database integration.
 
 ## 1. Project Overview
 
-InterviewPrep is a responsive landing-page prototype for a proposed interview preparation platform. It presents a concept designed to help candidates prepare for technical interviews, behavioural interviews, and communication-based assessments.
+InterviewPrep is a web application designed to introduce an interview preparation platform. Visitors can explore its features, understand the preparation process, and register their interest by submitting a form.
 
-The project demonstrates frontend development skills using HTML, Tailwind CSS, custom CSS, and JavaScript.
+Registration details are validated by a Flask backend and stored in a PostgreSQL database.
 
-## 2. Project Objectives
+## 2. Features
 
-- Build a modern and responsive landing page.
-- Create a clear navigation experience for desktop and mobile users.
-- Present the proposed platform's features and preparation process.
-- Provide an interactive registration form with client-side validation.
-- Demonstrate accessibility and responsive design principles.
+- Responsive landing page for desktop, tablet, and mobile.
+- Mobile navigation with keyboard accessibility.
+- Hero section and platform overview.
+- Interview preparation process and feature cards.
+- Interactive interest registration form.
+- Client-side form validation.
+- Flask REST API for registration.
+- Server-side input validation.
+- PostgreSQL database storage.
+- Success and error messages after form submission.
 
-## 3. Features
+## 3. Technology Stack
 
-- Responsive navigation with a mobile hamburger menu.
-- Hero section with a dashboard-style practice preview.
-- Three-step interview preparation process.
-- Platform capability cards for technical, behavioural, and communication skills.
-- Registration form with name, email, and target interview role fields.
-- Client-side form validation and success confirmation.
-- Custom SVG favicon.
-- Responsive layouts for mobile, tablet, and desktop screens.
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+- Tailwind CSS (browser CDN)
 
-## 4. Technologies Used
+### Backend
+- Python
+- Flask
+- Flask-CORS
+- Psycopg 3
+- python-dotenv
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Page structure and content |
-| Tailwind CSS | Utility-based styling and responsive layouts |
-| CSS3 | Custom styling and visual refinements |
-| JavaScript | Mobile navigation and form interaction |
-| Git | Version control |
-| GitHub | Source code hosting |
-| VS Code | Development environment |
+### Database
+- PostgreSQL
+- pgAdmin 4
 
-Tailwind CSS is included through its browser CDN for this development prototype.
+### Development Tools
+- Visual Studio Code
+- Git and GitHub
+- Docker
 
-## 5. Project Structure
+## 4. Project Structure
 
 ```text
 interview-practice-landing-page/
 │
 ├── assets/
 │   └── favicon.svg
+│
+├── backend/
+│   ├── .env
+│   ├── app.py
+│   └── requirements.txt
 │
 ├── css/
 │   └── style.css
@@ -58,78 +70,127 @@ interview-practice-landing-page/
 └── README.md
 ```
 
-## 6. How to Run the Project
+Note: `.env` contains local database credentials and is excluded from Git. The Python virtual environment is also excluded.
+
+## 5. Database Design
+
+Database name: `interviewprep_db`
+
+Table: `interest_submissions`
+
+| Column | Data Type | Description |
+|---|---|---|
+| id | BIGINT | Primary key |
+| name | VARCHAR(100) | User's name |
+| email | VARCHAR(255) | User's email |
+| target_role | VARCHAR(100) | Selected career role |
+| created_at | TIMESTAMPTZ | Submission timestamp |
+
+## 6. Backend API
+
+### Health Check
+
+`GET /api/health`
+
+Checks the Flask API and PostgreSQL database connection.
+
+### Register Interest
+
+`POST /api/register`
+
+Accepts JSON data:
+
+```json
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "role": "Software Developer"
+}
+```
+
+The backend validates the input and inserts the registration into PostgreSQL.
+
+Successful submissions return HTTP `201 Created`.
+
+## 7. Local Setup and Execution
 
 ### Prerequisites
-- A modern web browser.
-- Python 3 or another local HTTP server.
-- Git (optional, for cloning the repository).
 
-### Setup
+- Python 3
+- PostgreSQL
+- Git
 
-Clone the repository:
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/abhishekone02/interview-practice-landing-page.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd interview-practice-landing-page
 ```
 
-Start the local server:
+### Step 2: Configure PostgreSQL
+
+Create a database named `interviewprep_db` and a PostgreSQL user with appropriate permissions.
+
+Create the `interest_submissions` table using the database schema described above.
+
+### Step 3: Configure environment variables
+
+Create `backend/.env`:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=interviewprep_db
+DB_USER=interviewprep_user
+DB_PASSWORD=your_database_password
+```
+
+Replace the password with your own PostgreSQL password.
+
+### Step 4: Install backend dependencies
+
+```bash
+cd backend
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+### Step 5: Start the backend
+
+From the `backend` directory:
+
+```bash
+.venv/bin/python app.py
+```
+
+The backend runs at:
+
+`http://127.0.0.1:5000`
+
+### Step 6: Start the frontend
+
+Open another terminal in the project root:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Open the following URL in your browser:
+Open the application:
 
-```text
-http://localhost:8000
-```
+`http://localhost:8000`
 
-An internet connection is required to load the Tailwind CSS browser CDN.
+## 8. Testing
 
-## 7. Form Functionality
+The following functionality has been tested:
 
-The registration form includes:
-- Required name field with minimum length validation.
-- Required email field with email-format validation.
-- Required target interview role selection.
-- Accessible field labels and role descriptions.
-- A success message after valid submission.
+- Backend health check.
+- PostgreSQL database connectivity.
+- Registration API using HTTP POST.
+- Form submission through the frontend.
+- Successful insertion of registration records.
+- Database record verification through pgAdmin 4.
 
-**Important:** This is a frontend demonstration only. Form submissions are not sent to a server or stored in a database.
-
-## 8. Testing and Validation
-
-The following areas were tested during development:
-
-- Desktop layout and navigation.
-- Mobile layout and navigation.
-- Tablet responsive layout.
-- Mobile menu opening and closing.
-- Navigation link behaviour.
-- Registration form validation.
-- Successful form submission and confirmation.
-- Form reset after submission.
-- Browser console for JavaScript errors.
-
-Screenshots of the application at different viewport sizes and its interactive form behaviour are maintained as project evidence.
-
-## 9. Accessibility Improvements
-
-- Semantic HTML elements.
-- Labels associated with form controls.
-- Accessible mobile navigation state using ARIA attributes.
-- Keyboard-accessible navigation behaviour.
-- Accessible form status announcements.
-- Autocomplete attributes for name and email fields.
-
-## 10. GitHub Repository
+## 9. GitHub Repository
 
 Source code:
 
@@ -137,14 +198,13 @@ https://github.com/abhishekone02/interview-practice-landing-page
 
 The project was developed incrementally using Git commits to track meaningful implementation and refinement changes.
 
-## 11. Future Enhancements
+## 10. Future Enhancements
 
-- Backend integration for registration.
 - User authentication and profile management.
 - Interview question database.
 - AI-powered mock interview functionality.
 - Performance analytics and preparation progress tracking.
 
-## 12. Conclusion
+## 11. Conclusion
 
-The InterviewPrep landing-page prototype demonstrates the development of a responsive and interactive frontend interface. It combines modern styling, accessible navigation, client-side validation, and structured content to present a proposed interview preparation platform.
+InterviewPrep demonstrates a responsive and accessible frontend integrated with a Python Flask backend and PostgreSQL database. It supports validated user registration, persistent data storage, and database inspection through pgAdmin.

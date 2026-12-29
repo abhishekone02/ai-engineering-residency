@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 2. EARLY ACCESS INTEREST FORM
+    // 2. INTEREST REGISTRATION FORM
     // =====================================
 
     const interestForm = document.getElementById("interest-form");
@@ -91,34 +91,99 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (interestForm && formMessage) {
 
-        interestForm.addEventListener("submit", (event) => {
+        interestForm.addEventListener("submit", async (event) => {
 
             event.preventDefault();
 
             // Validate form fields
             if (!interestForm.checkValidity()) {
-
                 interestForm.reportValidity();
                 return;
-
             }
 
             const nameInput = document.getElementById("user-name");
+            const emailInput = document.getElementById("user-email");
+            const roleInput = document.getElementById("user-role");
 
-            const name = nameInput
-                ? nameInput.value.trim()
-                : "there";
+            const submitButton = interestForm.querySelector(
+                'button[type="submit"]'
+            );
 
-            // Display success confirmation
-            formMessage.textContent =
-                `Thank you, ${name}! Your interest has been recorded in this demo.`;
+            if (!nameInput || !emailInput || !roleInput || !submitButton) {
+                console.error("Required form elements were not found.");
+                return;
+            }
 
-            formMessage.classList.remove("hidden");
+            // Collect form values
+            const formData = {
+                name: nameInput.value.trim(),
+                email: emailInput.value.trim(),
+                role: roleInput.value
+            };
 
-            // Reset form fields
-            interestForm.reset();
+            // Show submission state
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
 
-            console.log("Interest form demonstration submitted.");
+            formMessage.textContent = "";
+            formMessage.classList.add("hidden");
+            formMessage.classList.remove("text-green-400", "text-red-400");
+
+            try {
+
+                // Send registration to Flask backend
+                const response = await fetch(
+                    "http://127.0.0.1:5000/api/register",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(formData)
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "Unable to submit registration."
+                    );
+                }
+
+                // Display success only after database confirmation
+                formMessage.textContent =
+                    `Thank you, ${formData.name}! Your interest has been saved successfully.`;
+
+                formMessage.classList.remove("hidden", "text-red-400");
+                formMessage.classList.add("text-green-400");
+
+                // Reset form after successful database insertion
+                interestForm.reset();
+
+                console.log(
+                    "Registration saved successfully. Record ID:",
+                    result.id
+                );
+
+            } catch (error) {
+
+                // Display error if API or database request fails
+                formMessage.textContent =
+                    error.message || "Unable to connect to the server.";
+
+                formMessage.classList.remove("hidden", "text-green-400");
+                formMessage.classList.add("text-red-400");
+
+                console.error("Registration error:", error);
+
+            } finally {
+
+                // Restore submit button
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Interest →";
+
+            }
 
         });
 
