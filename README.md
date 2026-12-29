@@ -179,16 +179,24 @@ Open the application:
 
 `http://localhost:8000`
 
+
 ## 8. Testing
 
-The following functionality has been tested:
+The backend includes automated unit tests using Python's unittest framework.
 
-- Backend health check.
-- PostgreSQL database connectivity.
-- Registration API using HTTP POST.
-- Form submission through the frontend.
-- Successful insertion of registration records.
-- Database record verification through pgAdmin 4.
+Run the tests from the backend directory:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+
+The automated test suite covers:
+- API health endpoint.
+- Successful registration.
+- Missing required fields.
+- Invalid email validation.
+- Invalid target role validation.
+All five automated tests passed successfully.
+
 
 ## 9. GitHub Repository
 
