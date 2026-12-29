@@ -1,96 +1,79 @@
 
-# InterviewPrep – Interview Practice Landing Page
+# AI Engineering Residency
 
-A responsive landing page introducing an interview preparation platform. The project focuses on presenting the platform's purpose, preparation process, and capabilities through a clean and accessible user interface.
+This repository documents my practical work, engineering exercises, and projects completed as part of the Silicon Valley AI Engineering Residency.
 
-## 1. Project Overview
+## About
 
-InterviewPrep is a frontend landing page designed to introduce an interview preparation platform.
+The purpose of this repository is to develop and demonstrate practical software engineering skills through hands-on projects, structured development workflows, and continuous improvement.
 
-Visitors can explore the platform overview, understand its preparation process, and browse the available capabilities presented on the page.
+## Technical Goals
 
-## 2. Existing Features
+- Strengthen Python programming and software engineering fundamentals.
+- Develop practical experience with AI engineering concepts and tools.
+- Build and document functional software projects.
+- Practice Git and GitHub workflows, including branching, commits, and pull requests.
+- Follow clean code, project organization, and documentation practices.
+- Develop an understanding of testing, debugging, and version control.
 
-- Responsive layout for desktop, tablet, and mobile devices.
+## Projects
+
+### InterviewPrep – Interview Practice Landing Page
+
+A responsive frontend landing page introducing an interview preparation platform.
+
+**Existing functionality:**
+- Responsive desktop, tablet, and mobile layouts.
 - Mobile navigation with keyboard accessibility.
-- Hero section introducing the platform.
-- Platform overview and preparation process sections.
-- Feature cards describing platform capabilities.
-- Responsive navigation and page layout.
-- Smooth scrolling between page sections.
-- Keyboard focus indicators for accessibility.
-- Reduced-motion accessibility support.
-- Custom SVG favicon.
+- Hero section and platform overview.
+- Interview preparation process section.
+- Platform capability cards.
+- Smooth scrolling and accessibility refinements.
 
-## 3. Technology Stack
-
-### Frontend
+**Technology stack:**
 - HTML5
 - CSS3
 - JavaScript
-- Tailwind CSS (browser CDN)
+- Tailwind CSS
 
-### Development Tools
-- Visual Studio Code
-- Git
-- GitHub
+**Project location:** `interview-practice-landing-page` (project files in this repository).
 
-## 4. Project Structure
+## Repository Structure
 
 ```text
-interview-practice-landing-page/
+ai-engineering-residency/
 │
 ├── assets/
-│   └── favicon.svg
-│
 ├── css/
-│   └── style.css
-│
 ├── js/
-│   └── script.js
-│
-├── .gitignore
 ├── index.html
 └── README.md
 ```
 
-## 5. Local Setup and Execution
+*The structure above describes the current InterviewPrep project files.*
 
-### Prerequisites
+## Development Workflow
 
-- Git
-- Python 3 (for the local development server)
-- A modern web browser
+This repository uses Git for version control and GitHub for source code management.
 
-### Step 1: Clone the repository
+The development workflow includes:
 
-```bash
-git clone https://github.com/abhishekone02/interview-practice-landing-page.git
-cd interview-practice-landing-page
-```
+1. Maintaining a main branch.
+2. Creating separate feature branches for changes.
+3. Making meaningful commits.
+4. Reviewing changes through Pull Requests.
+5. Merging approved work into the main branch.
 
-### Step 2: Start the local server
+## Learning Outcomes
 
-From the project root, run:
+Through this residency, I aim to improve my ability to:
 
-```bash
-python3 -m http.server 8000
-```
+- Design and organize software projects.
+- Write maintainable and accessible frontend code.
+- Use Git effectively in collaborative development workflows.
+- Document technical work clearly.
+- Build a strong foundation for AI engineering projects.
 
-### Step 3: Open the application
+## Author
 
-Visit:
-
-http://localhost:8000
-
-## 6. GitHub Repository
-
-Source code:
-
-https://github.com/abhishekone02/interview-practice-landing-page
-
-Git is used to track project changes and maintain the development history.
-
-## 7. Conclusion
-
-InterviewPrep is a responsive frontend landing page that presents an interview preparation platform through accessible navigation, structured content sections, and responsive feature cards.
+GitHub: [abhishekone02](https://github.com/abhishekone02)
