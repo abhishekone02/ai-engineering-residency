@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (menuToggle && mobileMenu) {
 
+        // Open and close mobile navigation
         menuToggle.addEventListener("click", () => {
 
             const isExpanded =
@@ -19,14 +20,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             mobileMenu.classList.toggle("hidden");
 
-            menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+            const newExpandedState = !isExpanded;
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(newExpandedState)
+            );
 
             menuToggle.setAttribute(
                 "aria-label",
-                isExpanded ? "Open navigation menu" : "Close navigation menu"
+                newExpandedState
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
             );
 
-            menuToggle.textContent = isExpanded ? "☰" : "✕";
+            menuToggle.textContent = newExpandedState ? "✕" : "☰";
         });
 
         // Close mobile menu after selecting a navigation link
@@ -44,6 +52,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 menuToggle.textContent = "☰";
             });
+
+        });
+
+        // Close mobile menu when Escape key is pressed
+        document.addEventListener("keydown", (event) => {
+
+            if (
+                event.key === "Escape" &&
+                !mobileMenu.classList.contains("hidden")
+            ) {
+
+                mobileMenu.classList.add("hidden");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+                menuToggle.textContent = "☰";
+                menuToggle.focus();
+            }
 
         });
 
